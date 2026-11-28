@@ -1,3 +1,6 @@
+2026-11-28  FTUI version 3
+feat: add abbreviated month format support in dateFormat function
+
 2026-11-25  FTUI version 3
 feat: add HA button support in button.html and implement button command handling in HomeAssistantService
 

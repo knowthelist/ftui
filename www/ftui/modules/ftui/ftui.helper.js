@@ -274,6 +274,7 @@ export function dateFormat(date, format) {
   const month = date.getMonth();
   const MM = (month + 1).toString(); // getMonth() is zero-based
   const MMMM = (lang === 'de') ? months_de[month] : months[month];
+  const MMM = MMMM.substring(0, 3);
   const dd = date.getDate().toString();
   const hh = date.getHours().toString();
   const mm = date.getMinutes().toString();
@@ -289,6 +290,7 @@ export function dateFormat(date, format) {
   ret = ret.replace('DD', (dd > 9) ? dd : '0' + dd);
   ret = ret.replace('D', dd);
   ret = ret.replace('MMMM', MMMM);
+  ret = ret.replace('MMM', MMM);
   ret = ret.replace(/MM/g, (MM > 9) ? MM : '0' + MM);
   ret = ret.replace(/M[^aäs]/g, MM);
   ret = ret.replace('YYYY', YYYY);

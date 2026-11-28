@@ -751,7 +751,7 @@ UPD 2026-11-25_19:35:50 8526 www/ftui/modules/ftui/backend.service.js
 UPD 2026-09-23_19:32:20 22445 www/ftui/modules/ftui/fhem.service.js
 UPD 2026-09-23_19:32:20 12343 www/ftui/modules/ftui/ftui.app.js
 UPD 2026-11-25_19:35:50 14878 www/ftui/modules/ftui/ftui.binding.js
-UPD 2026-11-25_19:35:50 16560 www/ftui/modules/ftui/ftui.helper.js
+UPD 2026-11-28_21:03:42 16629 www/ftui/modules/ftui/ftui.helper.js
 UPD 2026-11-25_21:17:03 33895 www/ftui/modules/ftui/ha.service.js
 UPD 2026-09-23_19:32:20 14857 www/ftui/modules/ftui/iobroker.service.js
 UPD 2026-09-11_12:16:01 10098 www/ftui/modules/hocon/hocon.js
