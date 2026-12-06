@@ -1,3 +1,6 @@
+2026-12-06  FTUI version 3
+feat: enhance refresh performance tracking in FhemService
+
 2026-11-28  FTUI version 3
 feat: add abbreviated month format support in dateFormat function
 

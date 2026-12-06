@@ -295,12 +295,12 @@ class FhemService {
       || (now - this.states.lastRefresh) < this.config.refreshInterval
     ) { return; }
     log(1, '[refresh] start now');
-    window.performance.mark('start refresh');
+    const startRefresh = Date.now();
     this.states.lastRefresh = now;
 
     // invalidate all readings for detection of outdated ones
     this.readingsMap.forEach(reading => reading.data.invalid = true);
-    window.performance.mark('start get jsonlist2');
+    const startJsonlist2 = Date.now();
     this.states.refresh.request =
       this.sendCommand('jsonlist2 ' + this.config.refresh.filter)
         .then(res => {
@@ -309,17 +309,16 @@ class FhemService {
           }
           return res.json();
         })
-        .then(fhemJSON => this.parseRefreshResult(fhemJSON))
+        .then(fhemJSON => this.parseRefreshResult(fhemJSON, startRefresh, startJsonlist2))
         .catch(refreshError => {
           this.states.refresh.result = refreshError.message || String(refreshError);
           this.errorEvents.publish('<u>FHEM Command failed</u><br>' + refreshError);
         });
   }
 
-  parseRefreshResult(fhemJSON = {}) {
-    window.performance.mark('end get jsonlist2');
-    window.performance.measure('get jsonlist2', 'start get jsonlist2', 'end get jsonlist2');
-    window.performance.mark('start read jsonlist2');
+  parseRefreshResult(fhemJSON = {}, startRefresh = Date.now(), startJsonlist2 = startRefresh) {
+    const endJsonlist2 = Date.now();
+    const startRead = endJsonlist2;
 
     // import the whole fhemJSON
     if (fhemJSON.Results) {
@@ -332,9 +331,7 @@ class FhemService {
       });
 
       // finished
-      window.performance.mark('end refresh');
-      window.performance.measure('refresh', 'start refresh', 'end refresh');
-      const duration = window.performance.getEntriesByName('refresh', 'measure')[0].duration;
+      const duration = Date.now() - startRefresh;
       const paramCount = fhemJSON.Results.length;
       this.debugEvents.publish({
         text: 'Full refresh done in ' + duration.toFixed(0) + 'ms for ' + paramCount + ' parameter(s)',
@@ -360,15 +357,16 @@ class FhemService {
       this.errorEvents.publish('<u>Refresh ' + err + ' </u><br>');
 
     }
-    window.performance.mark('end read jsonlist2');
-    window.performance.measure('read jsonlist2', 'start read jsonlist2', 'end read jsonlist2');
-    let performance = '';
-    window.performance.getEntriesByType('measure').forEach(entry => {
-      performance += [entry.name, ':', entry.duration.toFixed(0), 'ms', '<br>'].join(' ');
-    })
-    window.performance.clearMeasures();
-    window.performance.clearMarks();
-    this.debugEvents.publish({ text: performance, level: 3 });
+    const endRead = Date.now();
+    const performanceText =
+      'get jsonlist2: ' + (endJsonlist2 - startJsonlist2).toFixed(0) + ' ms<br>' +
+      'read jsonlist2: ' + (endRead - startRead).toFixed(0) + ' ms<br>' +
+      'refresh: ' + (endRead - startRefresh).toFixed(0) + ' ms<br>';
+    try {
+      this.debugEvents.publish({ text: performanceText, level: 3 });
+    } catch (debugError) {
+      log(1, '[refresh] performance reporting failed:', debugError);
+    }
   }
 
   parseRefreshResultSection(device, section) {
