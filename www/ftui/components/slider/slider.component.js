@@ -62,6 +62,11 @@ export class FtuiSlider extends FtuiElement {
     if (this.resizeObserver) {
       this.resizeObserver.observe(this.input);
     }
+
+    var w = this.getAttribute('width');
+    var h = this.getAttribute('height');
+    if (w) { this.style.width = ftui.isNumeric(w) ? w + 'em' : w; }
+    if (h) { this.style.height = ftui.isNumeric(h) ? h + 'em' : h; }
   }
 
   onDisconnected() {
@@ -110,13 +115,6 @@ export class FtuiSlider extends FtuiElement {
 
   static get observedAttributes() {
     return [...this.convertToAttributes(FtuiSlider.properties), ...super.observedAttributes];
-  }
-
-  onConnected() {
-    var w = this.getAttribute('width');
-    var h = this.getAttribute('height');
-    if (w) { this.style.width = ftui.isNumeric(w) ? w + 'em' : w; }
-    if (h) { this.style.height = ftui.isNumeric(h) ? h + 'em' : h; }
   }
 
   onAttributeChanged(name, newValue, oldValue) {

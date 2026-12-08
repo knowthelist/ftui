@@ -1,3 +1,6 @@
+2026-12-08  FTUI version 3
+feat: move width and height attribute handling to onConnected method
+
 2026-12-06  FTUI version 3
 feat: enhance refresh performance tracking in FhemService
 
