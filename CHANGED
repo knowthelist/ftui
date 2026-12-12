@@ -1,3 +1,6 @@
+2026-12-12  FTUI version 3
+feat: refactor switch command handling to toggle command and add automation support
+
 2026-12-08  FTUI version 3
 feat: move width and height attribute handling to onConnected method
 

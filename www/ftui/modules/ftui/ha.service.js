@@ -88,7 +88,8 @@ class HomeAssistantService {
 
     this._serviceHandlers = {
       light: this._handleLightCommand.bind(this),
-      switch: this._handleSwitchCommand.bind(this),
+      switch: this._handleToggleCommand.bind(this),
+      automation: this._handleToggleCommand.bind(this),
       button: this._handleButtonCommand.bind(this),
       input_button: this._handleButtonCommand.bind(this),
       media_player: this._handleMediaPlayerCommand.bind(this),
@@ -659,7 +660,7 @@ class HomeAssistantService {
     return { service: 'light', action, params };
   }
 
-  _handleSwitchCommand(entity, args) {
+  _handleToggleCommand(entity, args) {
     let action = 'turn_on';
     const command = args[0] ? args[0].toLowerCase() : '';
 
@@ -677,7 +678,7 @@ class HomeAssistantService {
         action = 'turn_on';
     }
 
-    return { service: 'switch', action, params: { entity_id: entity } };
+    return { action, params: { entity_id: entity } };
   }
 
   _handleButtonCommand(entity) {
