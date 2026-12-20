@@ -26,6 +26,7 @@
   border: none;
   width: 1.5em;
   height: 1.5em;
+  background-color: var(--slider-handle-color, white);
   box-shadow: var(--slider-handle-shadow, none);
   border: var(--slider-handle-border, none);
   z-index: 3;

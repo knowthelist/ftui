@@ -55,7 +55,7 @@ UPD 2026-04-13_21:19:37 2086 www/ftui/components/row/row.component.js
 UPD 2025-11-29_13:17:15 1479 www/ftui/components/segment/segment-button.component.js
 UPD 2025-11-29_13:17:15 1066 www/ftui/components/segment/segment.component.css
 UPD 2026-09-14_07:37:33 3191 www/ftui/components/segment/segment.component.js
-UPD 2025-11-29_13:17:15 3698 www/ftui/components/slider/slider.component.css
+UPD 2026-12-20_21:21:05 3753 www/ftui/components/slider/slider.component.css
 UPD 2026-12-08_07:16:16 4798 www/ftui/components/slider/slider.component.js
 UPD 2025-11-29_13:17:15 767 www/ftui/components/solar/solar-flow.component.css
 UPD 2026-09-11_12:16:01 16425 www/ftui/components/solar/solar-flow.component.js
