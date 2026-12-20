@@ -1,3 +1,6 @@
+2026-12-20  FTUI version 3
+feat: optimize animation durations and improve swiper component logic
+
 2026-12-12  FTUI version 3
 feat: refactor switch command handling to toggle command and add automation support
 

@@ -49,7 +49,7 @@ UPD 2025-11-29_13:17:15 1084 www/ftui/components/nav/nav-link.component.js
 UPD 2025-11-29_13:17:15 763 www/ftui/components/popup/popup-header.component.js
 UPD 2025-11-29_13:17:15 1536 www/ftui/components/popup/popup.component.css
 UPD 2026-09-14_07:37:33 3769 www/ftui/components/popup/popup.component.js
-UPD 2026-11-01_21:54:01 1914 www/ftui/components/rotor/rotor.component.css
+UPD 2026-12-20_21:15:29 2243 www/ftui/components/rotor/rotor.component.css
 UPD 2026-09-14_07:37:33 2285 www/ftui/components/rotor/rotor.component.js
 UPD 2026-04-13_21:19:37 2086 www/ftui/components/row/row.component.js
 UPD 2025-11-29_13:17:15 1479 www/ftui/components/segment/segment-button.component.js
@@ -61,7 +61,7 @@ UPD 2025-11-29_13:17:15 767 www/ftui/components/solar/solar-flow.component.css
 UPD 2026-09-11_12:16:01 16425 www/ftui/components/solar/solar-flow.component.js
 UPD 2026-11-01_21:54:01 2715 www/ftui/components/speak/speak.component.js
 UPD 2026-11-01_21:54:01 1269 www/ftui/components/swiper/swiper.component.css
-UPD 2026-11-01_21:54:01 6022 www/ftui/components/swiper/swiper.component.js
+UPD 2026-12-20_21:15:29 5973 www/ftui/components/swiper/swiper.component.js
 UPD 2025-11-29_13:17:15 1324 www/ftui/components/switch/switch.component.css
 UPD 2025-11-29_13:17:15 1091 www/ftui/components/switch/switch.component.js
 UPD 2025-11-29_13:17:15 668 www/ftui/components/tab/tab-title.component.js

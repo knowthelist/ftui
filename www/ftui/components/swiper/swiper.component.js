@@ -74,8 +74,6 @@ class FtuiSwiper extends FtuiElement {
       this.onIntersectionChange.bind(this),
       {
         root: this.container,
-        delay: 500,
-        trackVisibility: true,
       });
     observer.observe(elem);
     this.intersectionObservers.push(observer);
@@ -142,7 +140,7 @@ class FtuiSwiper extends FtuiElement {
     }
     // if previous slide is hidden, get the next one
     if (this.slides[this.currentIndex].hidden && iteration < this.slides.length) {
-      this.back(iteration++);
+      this.back(iteration + 1);
     } else {
       if (iteration === this.slides.length) {
         this.currentIndex = -1;
