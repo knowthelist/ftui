@@ -80,8 +80,10 @@ UPD 2025-11-29_13:17:15 893 www/ftui/components/view/view-toolbar.component.js
 UPD 2026-04-11_20:33:56 9180 www/ftui/components/view/view.component.js
 UPD 2025-11-29_13:17:15 670 www/ftui/components/weather/weather-bar.component.css
 UPD 2026-09-11_12:16:01 2334 www/ftui/components/weather/weather-bar.component.js
-UPD 2026-08-17_11:28:46 1382 www/ftui/components/weather/weather.component.js
-UPD 2026-08-17_11:28:46 21924 www/ftui/components/weather/weather.map.js
+UPD 2026-12-22_17:22:57 1364 www/ftui/components/weather/weather-icon.component.js
+UPD 2026-12-22_17:22:57 2020 www/ftui/components/weather/weather-text.component.js
+UPD 2026-12-22_17:22:57 228 www/ftui/components/weather/weather.component.js
+UPD 2026-12-22_17:22:57 23823 www/ftui/components/weather/weather.map.js
 UPD 2026-08-26_07:30:08 1410 www/ftui/config.js
 UPD 2025-11-29_13:17:06 616 www/ftui/examples/_empty.html
 UPD 2025-11-29_13:17:06 1995 www/ftui/examples/badge.html

@@ -5,6 +5,83 @@
   SCATTERED_THUNDERSTORM, NA, CLEAR
 */
 
+export const dwdCloudIconConditions = {
+  0: 'CLOUDLESS',
+  15: 'FAIR',
+  40: 'PARTLY_CLOUDY',
+  75: 'CLOUDY',
+  90: 'OVERCAST',
+};
+
+function mapDwdCloudIconCondition(value) {
+  const cloudCover = String(value == null ? '' : value).trim();
+  if (!cloudCover || !Number.isFinite(Number(cloudCover))) {
+    return 'NA';
+  }
+
+  const thresholds = Object.keys(dwdCloudIconConditions)
+    .map(Number)
+    .filter(threshold => threshold <= Number(cloudCover))
+    .sort((a, b) => a - b);
+  const threshold = thresholds[thresholds.length - 1];
+  return threshold === undefined ? 'NA' : dwdCloudIconConditions[threshold];
+}
+
+export const dwdCloudDescriptions = {
+  0: 'Klar',
+  15: 'Heiter',
+  40: 'Teils bewölkt',
+  75: 'Bewölkt',
+  90: 'Bedeckt',
+};
+
+export const dwdWeatherDescriptions = {
+  0: 'Klar',
+  1: 'Klar',
+  2: 'Teils bewölkt',
+  3: 'Stark bewölkt',
+  4: 'Rauch',
+  5: 'Dunst',
+  '[6-9]': 'Staub oder Sand',
+  10: 'Dunst',
+  '1[12]': 'Nebel',
+  13: 'Wetterleuchten',
+  '1[456]': 'Niederschlag in Nähe',
+  17: 'Gewitter in Nähe',
+  18: 'Windböen',
+  19: 'Trombe',
+  20: 'Nach Nieselregen',
+  21: 'Nach Regen',
+  22: 'Nach Schnee',
+  23: 'Nach Schnee/Eis',
+  24: 'Nach Eisregen',
+  25: 'Nach Regenschauern',
+  26: 'Nach Schneeschauern',
+  27: 'Nach Graupel/Hagel',
+  28: 'Nach Nebel',
+  29: 'Nach Gewitter',
+  '3[0-5]': 'Sandsturm',
+  '3[6-9]': 'Schneetreiben',
+  '4[0-9]': 'Nebel',
+  '5[0-5]': 'Nieselregen',
+  '5[67]': 'Gefrierender Nieselregen',
+  '5[89]': 'Nieselregen',
+  '6[0-5]': 'Regen',
+  '6[67]': 'Eisregen',
+  '6[89]': 'Schneeregen',
+  '7[0-8]': 'Schnee',
+  79: 'Eiskörner',
+  '8[0-2]': 'Regenschauer',
+  '8[34]': 'Schneeregen',
+  '8[56]': 'Schneeschauer',
+  '8[78]': 'Graupel',
+  89: 'Hagel',
+  '9[01]': 'Regen nach Gewitter',
+  '9[23]': 'Schauer nach Gewitter',
+  '9[4-9]': 'Gewitter',
+  '.*': 'Wetter unbekannt',
+};
+
 /**
  * Converts a six-digit Netatmo weather symbol into one of FTUI's
  * 19 intermediate weather conditions.
@@ -18,7 +95,7 @@
  * 6: special condition
  */
 export function decodeNetatmoSymbol(value) {
-  const code = String(value ?? '').trim();
+  const code = String(value == null ? '' : value).trim();
 
   if (!/^\d{6}$/.test(code)) {
     return 'NA';
@@ -94,6 +171,7 @@ export function decodeNetatmoSymbol(value) {
 
 export const providerSet = {
   netatmo: decodeNetatmoSymbol,
+  'dwd-cloud': mapDwdCloudIconCondition,
   proplanta: {
     wolkenlos: 'CLOUDLESS',
     sonnig: 'SUNNY',

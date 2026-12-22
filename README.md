@@ -729,6 +729,19 @@ FTUI provides a rich set of web components for building interactive UIs.
 - **Clock** - Time display
 - **Weather** - Weather information display
 
+Weather forecasts can use `<ftui-weather-icon>` for symbols and
+`<ftui-weather-text>` for condition names. The text component's `mapping`
+attribute supports `dwd-weather` (DWD weather codes) and `dwd-cloud` (DWD cloud
+cover). For example:
+
+```html
+<ftui-weather-icon [condition]="WeatherLocal:fc0_2_ww" provider="dwd"></ftui-weather-icon>
+<ftui-weather-text [condition]="WeatherLocal:fc0_2_ww" mapping="dwd-weather"></ftui-weather-text>
+```
+
+`<ftui-weather>` remains available as a backwards-compatible alias for
+`<ftui-weather-icon>`.
+
 ### Input Components
 
 - **[Button](#button)** - Interactive button
