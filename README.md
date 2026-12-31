@@ -751,6 +751,7 @@ cover). For example:
 - **Checkbox** - Toggle checkbox
 - **Dropdown** - Selection dropdown
 - **Colorpicker** - Color selection tool
+- **[Weekprofile](#weekprofile)** - View and edit heating schedules of the FHEM module `weekprofile`
 
 ### Data Visualization
 
@@ -871,6 +872,54 @@ Display images with refresh capabilities.
     [refresh]="motion_sensor:state">
 </ftui-image>
 ```
+
+---
+
+### Weekprofile
+
+Shows a button which opens a heating schedule of the FHEM module [weekprofile](https://wiki.fhem.de/wiki/Weekprofile). The week is shown as colored bars. In edit mode, drag the borders to change the times and tap a section to change its temperature. Days with the same schedule are edited together.
+
+```html
+<ftui-weekprofile
+    device="heating"
+    profiles="Normal:Kitchen,Holiday:Kitchen"
+    heading="Kitchen"
+    [topic]="heating:active_topic">
+</ftui-weekprofile>
+```
+
+| Attribute | Description | Default |
+|-----------|-------------|---------|
+| `device` | Name of the `weekprofile` device | - |
+| `profiles` | One or more profiles, `topic:name` or just `name`, comma separated | - |
+| `labels` | Names for the choice between several profiles, same order | topics |
+| `heading` | Headline of the dialog | profile |
+| `topic` | Active topic, its profile is preselected. References between profiles are resolved | - |
+| `single` | Show the preselected profile only, without a choice | `false` |
+| `target` | Thermostat(s), comma separated, which get the profile after saving (`send_to_device`) | - |
+| `message` | Replaces the text shown after saving | - |
+| `min`, `max` | Temperature limits | `5`, `30` |
+| `step` | Temperature step | `0.5` |
+| `interval` | Smallest time step in minutes | `5` |
+| `points` | Maximum number of switching points per day | `13` |
+| `colors` | Colors of the temperatures, `temperature:color` like in the `step()` pipe, but blended in between. Names of the main, status and spectrum [colors](#colors) or CSS colors | blue (16) to orange (21) |
+| `color` | [Color](#colors) of the icon and the highlighted elements | `primary` |
+| `size` | Size of the icon, a number like for `ftui-label` or a CSS value | - |
+| `width`, `height` | Size of the dialog | `600px`, as needed |
+| `unit` | Unit behind the temperature | `°` |
+| `readonly` | Show the schedule only, without editing | `false` |
+
+An element inside replaces the clock icon:
+
+```html
+<ftui-weekprofile device="heating" profiles="Normal:Bath" colors="16:blue,19:green,21:orange,24:red">
+  <ftui-icon name="calendar"></ftui-icon>
+</ftui-weekprofile>
+```
+
+Saving only changes the profile in FHEM. To transfer it to a thermostat, set `target` or use a notify on the `weekprofile` device. Texts are available in English and German, depending on the `lang` setting.
+
+The dialog follows the theme. It can be adjusted with the CSS variables `--weekprofile-background-color`, `--weekprofile-field-color`, `--weekprofile-muted-color`, `--weekprofile-border-radius` and `--weekprofile-color-scheme` (`light` or `dark`, for the time inputs).
 
 ---
 
@@ -1334,6 +1383,7 @@ Explore the full capabilities of FTUI with these live examples:
 - [**Medialist**](https://knowthelist.github.io/ftui/www/ftui/examples/medialist.html) - Media galleries
 - [**Departure**](https://knowthelist.github.io/ftui/www/ftui/examples/departure.html) - Transit information
 - [**Speak**](https://knowthelist.github.io/ftui/www/ftui/examples/speak.html) - Text-to-speech
+- [**Weekprofile**](https://knowthelist.github.io/ftui/www/ftui/examples/weekprofile.html) - Heating schedules (needs FHEM)
 
 ### Mobile UIs
 - [**View (Plain)**](https://knowthelist.github.io/ftui/www/ftui/examples/mobile_plain.html) - Basic mobile interface

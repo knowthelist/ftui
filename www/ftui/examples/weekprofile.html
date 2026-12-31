@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!--
+    /* FHEM tablet ui - FTUI */
+    /**
+    * UI builder framework for FHEM
+    *
+    * Version: 3.0.0
+    *
+    * Copyright (c) 2015-2021 Mario Stephan <mstephan@shared-files.de>
+    * Under MIT License (http://www.opensource.org/licenses/mit-license.php)
+    * https://github.com/knowthelist/ftui
+    */
+
+    Needs a FHEM device of the module "weekprofile", here named "heating", for example:
+      define heating weekprofile
+      attr heating useTopics 1
+    with the profiles Normal:Kitchen, Holiday:Kitchen and Normal:Bath
+    -->
+  <base href="../" />
+  <script src="ftui.js"></script>
+  <link href="ftui.css" rel="stylesheet">
+  <link href="themes/ftui-theme.css" rel="stylesheet">
+  <link href="favicon.ico" rel="icon" type="image/x-icon" />
+
+  <title>FTUI3 Weekprofile</title>
+</head>
+
+<body>
+
+  <ftui-grid>
+
+    <ftui-grid-tile row="1" col="1" height="1" width="2">
+      <ftui-grid-header>ONE PROFILE</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Bath" heading="Bath"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="1" col="3" height="1" width="2">
+      <ftui-grid-header>CHOICE</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Kitchen,Holiday:Kitchen" labels="Every day,Holidays"
+                        heading="Kitchen" [topic]="heating:active_topic"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="1" col="5" height="1" width="2">
+      <ftui-grid-header>ACTIVE PROFILE ONLY</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Kitchen,Holiday:Kitchen" single
+                        heading="Kitchen" [topic]="heating:active_topic"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="2" col="1" height="1" width="2">
+      <ftui-grid-header>SEND TO THERMOSTAT</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Bath" heading="Bath"
+                        target="Bath_Thermostat"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="2" col="3" height="1" width="2">
+      <ftui-grid-header>LIMITS</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Bath" heading="Bath"
+                        min="16" max="24" step="1" interval="10" points="6"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="2" col="5" height="1" width="2">
+      <ftui-grid-header>COLORS</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Bath" heading="Bath" color="success" size="6"
+                        colors="16:blue,19:green,21:orange,24:red"></ftui-weekprofile>
+    </ftui-grid-tile>
+
+    <ftui-grid-tile row="3" col="1" height="1" width="2">
+      <ftui-grid-header>OWN ICON, READ ONLY</ftui-grid-header>
+      <ftui-weekprofile device="heating" profiles="Normal:Bath" heading="Bath" unit="&deg;C" width="450px" readonly>
+        <ftui-icon name="calendar" size="4"></ftui-icon>
+      </ftui-weekprofile>
+    </ftui-grid-tile>
+
+  </ftui-grid>
+
+</body>
+
+</html>
