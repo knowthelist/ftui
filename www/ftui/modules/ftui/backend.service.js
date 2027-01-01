@@ -238,6 +238,11 @@ class BackendService {
         ioBrokerService.scheduleHealthCheck();
     }
 
+    // The page is visible again (e.g. phone unlocked): events may be missing and the socket may be dead
+    resume() {
+        fhemService.reconnect();
+    }
+
     disconnect() {
         fhemService.disconnect();
         haService.disconnect();

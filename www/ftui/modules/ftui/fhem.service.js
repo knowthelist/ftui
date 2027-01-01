@@ -28,11 +28,12 @@ class FhemService {
     this.states = {
       lastRefresh: 0,
       fhemConnectionIsRestarting: false,
-      lastConnectionStartNotification: 0,
       backendAvailable: null,
       backendAutoDisabled: false,
       connection: {
         lastEventTimestamp: new Date(),
+        failures: 0,
+        filter: '',
         timer: null,
         availabilityTimer: null,
         result: null,
@@ -258,9 +259,29 @@ class FhemService {
     if (this.states.backendAutoDisabled) {
       return;
     }
+    const { websocket, filter } = this.states.connection;
+    const isCurrent = websocket && filter === this.config.update.filter;
+    if (isCurrent && websocket.readyState === WebSocket.OPEN) {
+      // keep the connection, only fetch the values
+      this.refreshNow();
+      return;
+    }
+    if (!isCurrent) {
+      // connect first, onopen fetches the values: changes in between would be lost otherwise
+      this.reconnect();
+    }
+    // fetch the values even if the websocket cannot be established
+    const requested = Date.now() / 1000;
+    setTimeout(() => {
+      if (this.states.lastRefresh < requested) {
+        this.refreshNow();
+      }
+    }, 2000);
+  }
+
+  refreshNow() {
     this.states.lastRefresh = 0;
-    this.startRefreshInterval(1000);
-    this.reconnect(5);
+    this.refresh();
   }
 
   startRefreshInterval(delay) {
@@ -320,13 +341,19 @@ class FhemService {
     const endJsonlist2 = Date.now();
     const startRead = endJsonlist2;
 
+    // outdated, the response of a later request has already been applied
+    if (startRefresh < this.states.refresh.appliedStart) {
+      return;
+    }
+
     // import the whole fhemJSON
     if (fhemJSON.Results) {
+      this.states.refresh.appliedStart = startRefresh;
       fhemJSON.Results.forEach(device => {
         if (!this.isFhemWebInternal(device.Name)) {
-          this.parseRefreshResultSection(device.Name, device.Internals);
-          this.parseRefreshResultSection(device.Name, device.Attributes);
-          this.parseRefreshResultSection(device.Name, device.Readings);
+          this.parseRefreshResultSection(device.Name, device.Internals, startRefresh);
+          this.parseRefreshResultSection(device.Name, device.Attributes, startRefresh);
+          this.parseRefreshResultSection(device.Name, device.Readings, startRefresh);
         }
       });
 
@@ -369,7 +396,7 @@ class FhemService {
     }
   }
 
-  parseRefreshResultSection(device, section) {
+  parseRefreshResultSection(device, section, startRefresh = 0) {
     for (const reading in section) {
       const parameterId = getReadingID(device, reading);
       let parameter = section[reading];
@@ -381,7 +408,8 @@ class FhemService {
       }
 
       // is there a subscription, then check and update components
-      if (this.readingsMap.has(parameterId)) {
+      // (an event received since the request was started is never older than the response)
+      if (this.readingsMap.has(parameterId) && !(this.getReadingItem(parameterId).liveAt >= startRefresh)) {
         const parameterData = this.getReadingItem(parameterId).data;
         const doPublish = (parameterData.value !== parameter.Value || parameterData.time !== parameter.Time);
         const now = dateFormat(new Date(), 'YYYY-MM-DD hh:mm:ss');
@@ -427,13 +455,10 @@ class FhemService {
       this.states.connection.websocket.close();
       this.states.connection.websocket = null;
     }
-    const now = Date.now();
-    if (now - this.states.lastConnectionStartNotification > 10000) {
-      this.debugEvents.publish({ text: 'FHEM connection started', level: 1 });
-      this.states.lastConnectionStartNotification = now;
-    }
+    // FHEMWEB expects "since" in seconds
+    const since = Math.floor(this.states.connection.lastEventTimestamp.getTime() / 1000);
     this.states.connection.URL = this.config.fhemDir.replace(/^http/i, 'ws') + '?XHR=1&inform=type=status;filter=' +
-      this.config.update.filter + ';since=' + this.states.connection.lastEventTimestamp.getTime() + ';fmt=JSON' +
+      this.config.update.filter + ';since=' + since + ';fmt=JSON' +
       '&timestamp=' + Date.now();
 
     log(1, '[websocket] create new connection - URL = ' + this.states.connection.URL);
@@ -441,9 +466,15 @@ class FhemService {
 
     const websocket = new WebSocket(this.states.connection.URL);
     this.states.connection.websocket = websocket;
+    this.states.connection.filter = this.config.update.filter;
     websocket.onopen = () => {
       if (this.states.connection.websocket === websocket) {
         this.debugEvents.publish({ backend: 'fhem', connectionStatus: 'connected' });
+        if (this.states.connection.failures > 1) {
+          this.debugEvents.publish({ text: 'Connected to FHEM again', level: 1 });
+        }
+        this.states.connection.failures = 0;
+        this.refreshNow();
       }
     };
     websocket.onclose = (event) => {
@@ -455,20 +486,19 @@ class FhemService {
       // if current socket closes then restart websocket
       if (this.states.connection.websocket === websocket) {
         this.states.connection.websocket = null;
-        this.debugEvents.publish({
-          text: 'Disconnected from FHEM<br>' + reason + '<br>Retry in 5s',
-          level: 1,
-        });
+        // the token is not valid anymore if FHEM has been restarted
+        this.config.csrf = '';
+        // first retry after 1 s without a message, then every 5 s
+        const failures = ++this.states.connection.failures;
+        if (failures === 2 && isAppVisible()) {
+          this.errorEvents.publish('Connection to FHEM lost, retrying every 5 seconds');
+        }
         log(2, '[websocket] disconnected - retry to connect');
-        this.reconnect(5);
+        this.reconnect(failures === 1 ? 1 : 5);
       }
     };
     websocket.onerror = (event) => {
       error(1, '[websocket] error event', event);
-      if (this.states.connection.websocket === websocket) {
-        this.errorEvents.publish('Error with fhem connection');
-      }
-
     };
     websocket.onmessage = (msg) => {
       this.handleFhemEvent(msg.data);
@@ -532,6 +562,9 @@ class FhemService {
               parameterData.value = value;
             } else if (!isTimestamp) {
               parameterData.value = value;
+            }
+            if (doPublish) {
+              this.readingsMap.get(parameterId).liveAt = Date.now();
             }
             this.updateReadingItem(parameterId, parameterData, doPublish);
             this.updateReadingItem('ftui-lastEvent', {
@@ -684,8 +717,8 @@ class FhemService {
     const timeDiff = new Date() - this.states.connection.lastEventTimestamp;
     if (isAppVisible() && timeDiff / 1000 > 6) {
       log(1, 'No update event since ' + timeDiff / 1000 + 'secondes -> restart connection');
+      // onopen fetches the values
       this.reconnect();
-      this.refresh();
     }
   }
 

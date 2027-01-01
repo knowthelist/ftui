@@ -16,6 +16,7 @@ async function main() {
     } else {
       // page is visible
       window.ftuiApp.log(1, 'Page became visible again -> start healthCheck in 3 secondes ');
+      window.ftuiApp.resume();
       window.ftuiApp.checkConnection();
     }
   });

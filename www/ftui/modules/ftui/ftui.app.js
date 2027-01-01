@@ -275,6 +275,10 @@ class FtuiApp {
     backendService.checkConnection();
   }
 
+  resume() {
+    backendService.resume();
+  }
+
   updateReadingItem(parameterId, newData) {
     backendService.updateReadingItem(parameterId, newData);
   }
